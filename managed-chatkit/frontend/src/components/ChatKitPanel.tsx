@@ -3,13 +3,14 @@ import { ChatKit, useChatKit } from "@openai/chatkit-react";
 import { createClientSecretFetcher, workflowId } from "../lib/chatkitSession";
 
 export function ChatKitPanel() {
-  const getClientSecret = useMemo(
-    () => createClientSecretFetcher(workflowId),
-    []
-  );
+  const getClientSecret = useMemo(() => createClientSecretFetcher(workflowId), []);
+
+  // Domain key (domain_pk_...) injected via Vercel env var
+  const domainKey = import.meta.env.VITE_CHATKIT_DOMAIN_KEY;
 
   const chatkit = useChatKit({
     api: { getClientSecret },
+    domainKey,
   });
 
   return (
