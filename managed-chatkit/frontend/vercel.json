@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://cirocompliance.vercel.app/api/:path*"
+      "destination": "https://finra-back.vercel.app/api/:path*"
     }
   ]
 }
